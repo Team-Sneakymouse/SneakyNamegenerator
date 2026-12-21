@@ -16,6 +16,11 @@ import com.sneakynamegenerator.generator.GeneratorSession
  * Usage: /namegen [type]
  */
 class CommandNamegen(private val plugin: SneakyNamegenerator) : CommandBase("namegen") {
+    private companion object {
+        /** Most names in one set; also the largest amount tab completion offers. */
+        const val MAX_AMOUNT = 20
+    }
+
     init {
         this.usageMessage = "/${this@CommandNamegen.name} <type|reload|next|prev> [amount]"
         this.description = "Generates a name."
@@ -90,7 +95,9 @@ class CommandNamegen(private val plugin: SneakyNamegenerator) : CommandBase("nam
             }
             else -> {
                 // New session
-                val amount = args.getOrNull(1)?.toIntOrNull() ?: plugin.config.getInt("default_amount", 8)
+                // Names are built and sent on the main thread; "next" reuses this amount from the session.
+                val amount = (args.getOrNull(1)?.toIntOrNull() ?: plugin.config.getInt("default_amount", 8))
+                    .coerceIn(1, MAX_AMOUNT)
                 try {
                     val session = sessionManager.createSession(player.uniqueId, action, amount)
                     val set = List(amount) { SneakyNamegenerator.generator.generate(action) }

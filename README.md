@@ -91,7 +91,7 @@ templates:
 
 | Command | Description | Permission |
 | :--- | :--- | :--- |
-| `/namegen <type> [amount]` | Generates name(s) of a specific type. | `sneakynamegenerator.command.namegen` |
+| `/namegen <type> [amount]` | Generates 1 to 20 names of a specific type (default 8). | `sneakynamegenerator.command.namegen` |
 | `/namegen next` | Generates the next set in the current session. | `sneakynamegenerator.command.namegen` |
 | `/namegen prev` | Shows the previous set in the session history. | `sneakynamegenerator.command.namegen` |
 | `/namegen reload` | Reloads all generator configurations. | `sneakynamegenerator.command.reload` |
